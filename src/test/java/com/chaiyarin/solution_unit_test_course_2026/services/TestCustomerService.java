@@ -1,6 +1,7 @@
 package com.chaiyarin.solution_unit_test_course_2026.services;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
 
@@ -63,5 +64,20 @@ public class TestCustomerService {
 
         // Assert
         assertEquals(expected, result);
+    }
+
+    @Test
+    void normalizeFullName_blankName_throwsIllegalArgumentException() {
+        // Arrange
+        String fullName = "   ";
+
+        // Act
+        IllegalArgumentException ex = assertThrows(
+            IllegalArgumentException.class,
+            () -> service.normalizeFullName(fullName)
+        );
+
+        // Assert
+        assertEquals("Full name cannot be empty", ex.getMessage());
     }
 }

@@ -1,6 +1,7 @@
 package com.chaiyarin.solution_unit_test_course_2026.services;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.time.LocalDate;
@@ -36,5 +37,15 @@ public class TestDateUtilityService {
 
         // Assert
         assertTrue(isWeekend);
+    }
+
+    @Test
+    @DisplayName("isWeekend_nullDate_throwsIllegalArgumentException")
+    void isWeekend_nullDate_throwsIllegalArgumentException() {
+        // Arrange
+        LocalDate date = null;
+
+        // Act + Assert
+        assertThrows(IllegalArgumentException.class, () -> service.isWeekend(date));
     }
 }

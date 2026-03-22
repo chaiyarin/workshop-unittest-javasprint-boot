@@ -6,9 +6,9 @@ import org.springframework.stereotype.Service;
 public class CustomerService {
 
     public String normalizeFullName(String fullName) {
-        // if (fullName == null || fullName.trim().isEmpty()) {
-        //     throw new IllegalArgumentException("Full name cannot be empty");
-        // }
+        if (fullName == null || fullName.trim().isEmpty()) {
+            throw new IllegalArgumentException("Full name cannot be empty");
+        }
         String trimmed = fullName.trim();
         String[] parts = trimmed.split("\\s+");
         StringBuilder sb = new StringBuilder();

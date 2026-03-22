@@ -63,14 +63,14 @@ public class TestTransactionService {
         assertEquals(List.of(200.0), recent);
     }
 
-    // @Test
-    // void getRecentTransactions_limitZero_throwsIllegalArgumentException() {
-    //     // Arrange
-    //     int limit = 0;
+    @Test
+    void getRecentTransactions_limitZero_throwsIllegalArgumentException() {
+        // Arrange
+        int limit = 0;
 
-    //     // Act + Assert
-    //     assertThrows(IllegalArgumentException.class, () -> service.getRecentTransactions(limit));
-    // }
+        // Act + Assert
+        assertThrows(IllegalArgumentException.class, () -> service.getRecentTransactions(limit));
+    }
 
     @Test
     void getRecentTransactions_noTransactions_returnsEmptyList() {

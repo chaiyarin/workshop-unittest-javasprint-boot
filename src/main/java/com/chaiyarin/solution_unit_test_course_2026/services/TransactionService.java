@@ -15,9 +15,9 @@ public class TransactionService {
     }
 
     public List<Double> getRecentTransactions(int limit) {
-        // if (limit <= 0) {
-        //     throw new IllegalArgumentException("Limit must be positive");
-        // }
+        if (limit <= 0) {
+            throw new IllegalArgumentException("Limit must be positive");
+        }
         int start = Math.max(0, transactionAmounts.size() - limit);
         return transactionAmounts.subList(start, transactionAmounts.size());
     }

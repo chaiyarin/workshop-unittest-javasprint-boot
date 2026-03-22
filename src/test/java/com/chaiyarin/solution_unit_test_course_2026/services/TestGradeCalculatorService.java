@@ -10,33 +10,33 @@ import org.junit.jupiter.params.provider.CsvSource;
 public class TestGradeCalculatorService {
 
     private final GradeCalculatorService service = new GradeCalculatorService();
-    // เดี๋ยวไว้มาเปิดอีกบทนึง บท Error Exception
-    // @Test
-    // void calculateGrade_scoreLessThanZero_throwsException_case1() {
-    //     // Arrange
-    //     int score = -1;
 
-    //     // Act & Assert
-    //     assertThrows(IllegalArgumentException.class, () -> service.calculateGrade(score));
-    // }
+    @Test
+    void calculateGrade_scoreLessThanZero_throwsException_case1() {
+        // Arrange
+        int score = -1;
 
-    // @Test
-    // void calculateGrade_scoreLessThanZero_throwsException_case2() {
-    //     // Arrange
-    //     int score = -10;
+        // Act & Assert
+        assertThrows(IllegalArgumentException.class, () -> service.calculateGrade(score));
+    }
 
-    //     // Act & Assert
-    //     assertThrows(IllegalArgumentException.class, () -> service.calculateGrade(score));
-    // }
+    @Test
+    void calculateGrade_scoreLessThanZero_throwsException_case2() {
+        // Arrange
+        int score = -10;
 
-    // @Test
-    // void calculateGrade_scoreGreaterThan100_throwsException_case3() {
-    //     // Arrange
-    //     int score = 101;
+        // Act & Assert
+        assertThrows(IllegalArgumentException.class, () -> service.calculateGrade(score));
+    }
 
-    //     // Act & Assert
-    //     assertThrows(IllegalArgumentException.class, () -> service.calculateGrade(score));
-    // }
+    @Test
+    void calculateGrade_scoreGreaterThan100_throwsException_case3() {
+        // Arrange
+        int score = 101;
+
+        // Act & Assert
+        assertThrows(IllegalArgumentException.class, () -> service.calculateGrade(score));
+    }
 
     @Test
     void calculateGrade_scoreInARange_returnsA_case1() {

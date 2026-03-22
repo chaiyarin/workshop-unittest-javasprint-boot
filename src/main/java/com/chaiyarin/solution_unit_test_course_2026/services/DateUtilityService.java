@@ -9,9 +9,9 @@ import org.springframework.stereotype.Service;
 public class DateUtilityService {
 
     public boolean isWeekend(LocalDate date) {
-        // if (date == null) { // ยังไม่ต้องเขียนใน lesson 2
-        //     throw new IllegalArgumentException("Date cannot be null");
-        // }
+        if (date == null) {
+            throw new IllegalArgumentException("Date cannot be null");
+        }
         DayOfWeek day = date.getDayOfWeek();
         return day == DayOfWeek.SATURDAY || day == DayOfWeek.SUNDAY;
     }
