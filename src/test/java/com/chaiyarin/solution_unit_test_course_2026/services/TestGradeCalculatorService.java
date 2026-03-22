@@ -4,11 +4,13 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 public class TestGradeCalculatorService {
 
     private final GradeCalculatorService service = new GradeCalculatorService();
-
+    // เดี๋ยวไว้มาเปิดอีกบทนึง บท Error Exception
     // @Test
     // void calculateGrade_scoreLessThanZero_throwsException_case1() {
     //     // Arrange
@@ -214,5 +216,34 @@ public class TestGradeCalculatorService {
 
         // Assert
         assertEquals("F", grade);
+    }
+
+
+    @ParameterizedTest
+    @CsvSource({
+        "80, A",
+        "90, A",
+        "100, A",
+        "70, B",
+        "75, B",
+        "79, B",
+        "60, C",
+        "65, C",
+        "69, C",
+        "50, D",
+        "55, D",
+        "59, D",
+        "0, F",
+        "25, F",
+        "49, F"
+    })
+    void calculateGrade_validScore_returnsExpectedGrade(int score, String expectedGrade) {
+        // Arrange
+
+        // Act
+        String actualGrade = service.calculateGrade(score);
+
+        // Assert
+        assertEquals(expectedGrade, actualGrade);
     }
 }
