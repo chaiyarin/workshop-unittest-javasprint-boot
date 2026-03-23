@@ -5,6 +5,8 @@ public class Account {
     private double balance;
     private String ownerName;
 
+    public Account() {}
+
     public Account(String accountNumber, double balance, String ownerName) {
         this.accountNumber = accountNumber;
         this.balance = balance;
@@ -23,7 +25,15 @@ public class Account {
         return ownerName;
     }
 
+    public void setAccountNumber(String accountNumber) {
+        this.accountNumber = accountNumber;
+    }
+
     public void setBalance(double balance) {
         this.balance = balance;
+    }
+
+    public void setOwnerName(String ownerName) {
+        this.ownerName = ownerName;
     }
 }
