@@ -55,24 +55,4 @@ public class TestAccountService {
         // Assert
         assertEquals(100.50, balance, 0.0001);
     }
-
-    @Test
-    void deposit_zeroAmount_throwsIllegalArgumentException() {
-        // Arrange
-        double amount = 0.0;
-
-        // Act + Assert
-        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () -> service.deposit(amount));
-        assertEquals("Deposit amount must be positive", ex.getMessage());
-    }
-
-    @Test
-    void deposit_negativeAmount_throwsIllegalArgumentException() {
-        // Arrange
-        double amount = -10.0;
-
-        // Act + Assert
-        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () -> service.deposit(amount));
-        assertEquals("Deposit amount must be positive", ex.getMessage());
-    }
 }

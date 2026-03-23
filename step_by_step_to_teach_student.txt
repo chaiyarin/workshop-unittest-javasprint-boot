@@ -1,0 +1,284 @@
+STEP-BY-STEP TEACHING GUIDE (TA COPY VERSION)
+Course: solution-unit-test-course-2026
+## อย่าลืม เขียนแค่เทสตัวอย่างอันแรกให้ดู หลังจากนั้นให้ผู้เรียนเขียนเอง
+Purpose
+- This file is for TA to follow during live teaching.
+- TA will prepare demo function + demo unit test.
+- Students will write function and exercise tests step by step.
+
+How to check lesson branches (run before class)
+1) git branch --list
+2) git branch --list 'lesson_*'
+
+Detected lesson branches
+- lesson_1/first_unit_test
+- lesson_2/write_simple_test_date_util_service
+- lesson_3/blackbox_test_TemperatureConverterService
+- lesson_4/aaa_pattern_PasswordValidatorService
+- lesson_5/Parameterized_GradeCalculatorService
+- lesson_5/Parameterized_GradeCalculatorService_Refactor_To_Parameterized
+- lesson_6/ignore_test_UserAgeCalculatorService
+- lesson_7/string_test_CustomerService
+- lesson_8/array_collection_TransactionService
+- lesson_9/void_method_AccountService
+- lesson_10/throw_exception_TransferService
+- lesson_11/fizzbuzz
+- lesson_11/test_double_stub_mock_dummy
+- lesson_12/test_double_stub_mock_dummy_workshop
+- lesson_13/controller_test
+
+General flow per lesson
+1) Checkout branch for that lesson.
+2) TA shows service class (function under test).
+3) TA shows 1-2 demo tests.
+4) Students write additional exercise tests.
+5) Run: mvn test -q
+
+==================================================
+LESSON 1: first_unit_test
+Branch: lesson_1/first_unit_test
+
+Files
+- src/main/java/com/chaiyarin/solution_unit_test_course_2026/services/MathService.java
+- src/test/java/com/chaiyarin/solution_unit_test_course_2026/services/TestMathService.java
+
+Function
+- add(int a, int b)
+
+Demo tests
+- positive numbers
+- zero handling
+- negative + positive
+
+Exercise tests for students
+- both negative numbers
+- large numbers
+- add with one value = 1
+
+==================================================
+LESSON 2: write_simple_test_date_util_service
+Branch: lesson_2/write_simple_test_date_util_service
+
+Files
+- src/main/java/com/chaiyarin/solution_unit_test_course_2026/services/DateUtilityService.java
+- src/test/java/com/chaiyarin/solution_unit_test_course_2026/services/TestDateUtilityService.java
+
+Function
+- isWeekend(LocalDate date)
+
+Demo tests
+- weekday returns false
+- saturday returns true
+
+Exercise tests for students
+- sunday returns true
+- friday returns false
+- null date throws IllegalArgumentException
+
+==================================================
+LESSON 3: blackbox_test_TemperatureConverterService
+Branch: lesson_3/blackbox_test_TemperatureConverterService
+
+Files
+- src/main/java/com/chaiyarin/solution_unit_test_course_2026/services/TemperatureConverterService.java
+- src/test/java/com/chaiyarin/solution_unit_test_course_2026/services/TestTemperatureConverterService.java
+
+Function
+- celsiusToFahrenheit(double celsius)
+
+Demo tests
+- 0C -> 32F
+- 100C -> 212F
+
+Exercise tests for students
+- -40C -> -40F
+- 37C -> 98.6F
+- boundary around 0C (example -0.1C and 0.1C)
+
+==================================================
+LESSON 4: aaa_pattern_PasswordValidatorService
+Branch: lesson_4/aaa_pattern_PasswordValidatorService
+
+Files
+- src/main/java/com/chaiyarin/solution_unit_test_course_2026/services/PasswordValidatorService.java
+- src/test/java/com/chaiyarin/solution_unit_test_course_2026/services/TestPasswordValidatorService.java
+
+Function
+- isStrongPassword(String password)
+
+Focus
+- AAA Pattern (Arrange, Act, Assert)
+
+Demo tests
+- valid strong password returns true
+- too short returns false
+
+Exercise tests for students
+- no uppercase returns false
+- has number but no special char returns false
+- null password returns false
+
+==================================================
+LESSON 5: Parameterized Grade Calculator
+Branches
+- lesson_5/Parameterized_GradeCalculatorService
+- lesson_5/Parameterized_GradeCalculatorService_Refactor_To_Parameterized
+
+Files
+- src/main/java/com/chaiyarin/solution_unit_test_course_2026/services/GradeCalculatorService.java
+- src/test/java/com/chaiyarin/solution_unit_test_course_2026/services/TestGradeCalculatorService.java
+
+Function
+- calculateGrade(int score)
+
+Demo tests
+- normal grade mapping (A/B/C/D/F)
+- refactor repeated tests to @ParameterizedTest + @CsvSource
+
+Exercise tests for students
+- invalid score < 0 throws IllegalArgumentException
+- invalid score > 100 throws IllegalArgumentException
+- add edge values 49, 50, 59, 60, 69, 70, 79, 80, 100
+
+==================================================
+LESSON 6: ignore_test_UserAgeCalculatorService
+Branch: lesson_6/ignore_test_UserAgeCalculatorService
+
+Files
+- src/main/java/com/chaiyarin/solution_unit_test_course_2026/services/UserAgeCalculatorService.java
+- src/test/java/com/chaiyarin/solution_unit_test_course_2026/services/TestUserAgeCalculatorService.java
+
+Function
+- calculateAge(LocalDate birthDate)
+
+Demo tests
+- birth date today returns 0
+- exactly N years ago returns N
+
+Exercise tests for students
+- birthday tomorrow case
+- future birth date (expected behavior discussion)
+- use @Disabled for pending business rule demo
+
+==================================================
+LESSON 7: string_test_CustomerService
+Branch: lesson_7/string_test_CustomerService
+
+Files
+- src/main/java/com/chaiyarin/solution_unit_test_course_2026/services/CustomerService.java
+- src/test/java/com/chaiyarin/solution_unit_test_course_2026/services/TestCustomerService.java
+
+Function
+- normalizeFullName(String fullName)
+
+Demo tests
+- mixed case -> title case
+- multiple spaces -> single spaces
+
+Exercise tests for students
+- all lowercase -> title case
+- special character name (keep '-')
+- blank/null input throws IllegalArgumentException
+
+==================================================
+LESSON 8: array_collection_TransactionService
+Branch: lesson_8/array_collection_TransactionService
+
+Files
+- src/main/java/com/chaiyarin/solution_unit_test_course_2026/services/TransactionService.java
+- src/test/java/com/chaiyarin/solution_unit_test_course_2026/services/TestTransactionService.java
+
+Functions
+- addTransaction(double amount)
+- getRecentTransactions(int limit)
+
+Demo tests
+- limit less than list size returns last N
+- limit greater than size returns all
+
+Exercise tests for students
+- limit = 1 returns latest only
+- limit = 0 throws IllegalArgumentException
+- no transactions returns empty list
+
+==================================================
+LESSON 9: void_method_AccountService
+Branch: lesson_9/void_method_AccountService
+
+Files
+- src/main/java/com/chaiyarin/solution_unit_test_course_2026/services/AccountService.java
+- src/test/java/com/chaiyarin/solution_unit_test_course_2026/services/TestAccountService.java
+
+Functions
+- deposit(double amount) [void]
+- getBalance()
+
+Demo tests
+- valid deposit updates balance
+- multiple deposits accumulate
+
+Exercise tests for students
+- deposit 0 throws IllegalArgumentException
+- deposit negative throws IllegalArgumentException
+- decimal deposit (100.50) keeps decimal balance
+
+==================================================
+LESSON 10: throw_exception_TransferService
+Branch: lesson_10/throw_exception_TransferService
+
+Files changed in this lesson (compared to lesson 9)
+- src/main/java/com/chaiyarin/solution_unit_test_course_2026/services/AccountService.java
+- src/main/java/com/chaiyarin/solution_unit_test_course_2026/services/CustomerService.java
+- src/main/java/com/chaiyarin/solution_unit_test_course_2026/services/DateUtilityService.java
+- src/main/java/com/chaiyarin/solution_unit_test_course_2026/services/GradeCalculatorService.java
+- src/main/java/com/chaiyarin/solution_unit_test_course_2026/services/TransactionService.java
+- src/main/java/com/chaiyarin/solution_unit_test_course_2026/services/TransferService.java
+- src/test/java/com/chaiyarin/solution_unit_test_course_2026/services/TestAccountService.java
+- src/test/java/com/chaiyarin/solution_unit_test_course_2026/services/TestCustomerService.java
+- src/test/java/com/chaiyarin/solution_unit_test_course_2026/services/TestDateUtilityService.java
+- src/test/java/com/chaiyarin/solution_unit_test_course_2026/services/TestGradeCalculatorService.java
+- src/test/java/com/chaiyarin/solution_unit_test_course_2026/services/TestTransactionService.java
+- src/test/java/com/chaiyarin/solution_unit_test_course_2026/services/TestTransferService.java
+
+Function
+- validateTransfer(double amount)
+
+Demo tests
+- positive amount does not throw
+- zero amount throws IllegalArgumentException
+
+Exercise tests for students
+- negative amount throws IllegalArgumentException
+- verify exact exception message
+- optional parameterized invalid amounts (0, -1, -100)
+
+==================================================
+LESSON 11: fizzbuzz
+Branch: lesson_11/fizzbuzz
+
+Files changed in this lesson (compared to lesson 10)
+- src/main/java/com/chaiyarin/solution_unit_test_course_2026/services/FizzBuzzService.java
+- src/test/java/com/chaiyarin/solution_unit_test_course_2026/services/TestFizzBuzzService.java
+
+Function
+- fizzBuzz(int n)
+
+Demo tests
+- n divisible by 3 and 5 returns FizzBuzz
+- n divisible by 3 only returns Fizz
+
+Exercise tests for students
+- n divisible by 5 only returns Buzz
+- n not divisible by 3 or 5 returns number string
+- n < 1 and n > 100 throw IllegalArgumentException
+
+==================================================
+Quick command template per lesson
+- git checkout <lesson_branch>
+- mvn test -q
+
+Suggested live teaching rhythm (per lesson)
+- 5 min: explain function behavior
+- 10 min: TA live demo test writing
+- 10 min: student exercise tests
+- 5 min: review and run tests together
