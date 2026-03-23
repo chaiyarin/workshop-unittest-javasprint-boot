@@ -6,7 +6,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.time.LocalDate;
 
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -40,10 +39,13 @@ public class TestDateUtilityService {
         assertTrue(isWeekend);
     }
 
-    @Disabled
     @Test
     @DisplayName("isWeekend_nullDate_throwsIllegalArgumentException")
     void isWeekend_nullDate_throwsIllegalArgumentException() {
+        // Arrange
+        LocalDate date = null;
 
+        // Act + Assert
+        assertThrows(IllegalArgumentException.class, () -> service.isWeekend(date));
     }
 }
