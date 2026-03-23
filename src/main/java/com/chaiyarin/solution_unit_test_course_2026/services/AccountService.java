@@ -1,20 +1,37 @@
 package com.chaiyarin.solution_unit_test_course_2026.services;
 
-import org.springframework.stereotype.Service;
+import com.chaiyarin.solution_unit_test_course_2026.models.Account;
+import com.chaiyarin.solution_unit_test_course_2026.repositories.IAccountRepository;
 
-@Service
 public class AccountService {
 
-    private double balance = 0.0;
+    private final IAccountRepository repository;
 
-    public void deposit(double amount) {
-        if (amount <= 0) {
-            throw new IllegalArgumentException("Deposit amount must be positive");
-        }
-        balance += amount;
+    public AccountService(IAccountRepository repository) {
+        this.repository = repository;
     }
 
-    public double getBalance() {
-        return balance;
+    /**
+     * ตรวจสอบยอดเงินคงเหลือ
+     */
+    public double checkBalance(String accountNumber) {
+        Account account = repository.findByAccountNumber(accountNumber)
+                .orElseThrow(() -> new IllegalArgumentException("Account not found: " + accountNumber));
+        return account.getBalance();
+    }
+
+    /**
+     * ตรวจสอบว่าบัญชีมีอยู่จริงหรือไม่ (ใช้ใน transfer หรือ validation)
+     */
+    public boolean accountExists(String accountNumber) {
+        return repository.existsByAccountNumber(accountNumber);
+    }
+
+    /**
+     * ตัวอย่าง method ที่ไม่ใช้ repository เลย (เพื่อแสดง Dummy)
+     */
+    public String getBankInfo() {
+        // เรียก method ที่ไม่เกี่ยวกับ business logic หลัก
+        return "Bank: " + repository.getBankName() + " - Version 1.0";
     }
 }

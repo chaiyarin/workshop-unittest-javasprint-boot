@@ -1,78 +1,89 @@
 package com.chaiyarin.solution_unit_test_course_2026.services;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.doReturn;
+import static org.mockito.Mockito.spy;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+import java.util.Optional;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
 
+import com.chaiyarin.solution_unit_test_course_2026.models.Account;
+import com.chaiyarin.solution_unit_test_course_2026.repositories.AccountRepository;
+import com.chaiyarin.solution_unit_test_course_2026.repositories.IAccountRepository;
+
+@ExtendWith(MockitoExtension.class)
 public class TestAccountService {
 
-    private final AccountService service = new AccountService();
+    @Mock
+    private IAccountRepository userRepository;
+
+    @InjectMocks
+    private AccountService service;
 
     @Test
-    void deposit_validAmount_updatesBalance() {
+    void dummy_test_getBankInfo_returnsFormattedMessage() {
         // Arrange
-        double amount = 1000.0;
+        when(userRepository.getBankName()).thenReturn("TISCO Bank");
+        String expected = "Bank: TISCO Bank - Version 1.0";
 
         // Act
-        service.deposit(amount);
-        double balance = service.getBalance();
+        String result = service.getBankInfo();
 
         // Assert
-        assertEquals(1000.0, balance);
+        assertEquals(expected, result);
+        verify(userRepository).getBankName();
     }
 
-    // "Workshop – นักเรียนเขียนเพิ่ม 3 test
-
-    // deposit 0 → throw exception
-    // deposit หลายครั้งติดกัน → balance ต้องสะสมถูกต้อง
-    // deposit ทศนิยม (เช่น 100.50) → balance ต้องมีทศนิยม"
-
     @Test
-    void deposit_multipleTimes_accumulatesCorrectly() {
+    void spy_test_getBankInfo_partialMockWithRealRepository() {
         // Arrange
-        double firstAmount = 500.0;
-        double secondAmount = 250.0;
+        AccountRepository realRepository = new AccountRepository();
+        AccountRepository spyRepository = spy(realRepository);
+        doReturn("Demo Bank").when(spyRepository).getBankName();
+        AccountService serviceWithSpy = new AccountService(spyRepository);
+        String expected = "Bank: Demo Bank - Version 1.0";
 
         // Act
-        service.deposit(firstAmount);
-        service.deposit(secondAmount);
-        double balance = service.getBalance();
+        String result = serviceWithSpy.getBankInfo();
 
         // Assert
-        assertEquals(750.0, balance);
+        assertEquals(expected, result);
+        verify(spyRepository).getBankName();
     }
 
     @Test
-    void deposit_decimalAmount_keepsDecimalInBalance() {
+    void stub_test_checkBalance_returnsStubbedBalance() {
         // Arrange
-        double amount = 100.50;
+        String accountNumber = "ACC777";
+        when(userRepository.findByAccountNumber(accountNumber))
+            .thenReturn(Optional.of(new Account(accountNumber, 9999.0, "Stub User")));
 
         // Act
-        service.deposit(amount);
-        double balance = service.getBalance();
+        double balance = service.checkBalance(accountNumber);
 
         // Assert
-        assertEquals(100.50, balance, 0.0001);
+        assertEquals(9999.0, balance);
     }
 
     @Test
-    void deposit_zeroAmount_throwsIllegalArgumentException() {
+    void mock_test_accountExists_verifyRepositoryCall() {
         // Arrange
-        double amount = 0.0;
+        String accountNumber = "ACC002";
+        when(userRepository.existsByAccountNumber(accountNumber)).thenReturn(true);
 
-        // Act + Assert
-        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () -> service.deposit(amount));
-        assertEquals("Deposit amount must be positive", ex.getMessage());
-    }
+        // Act
+        boolean exists = service.accountExists(accountNumber);
 
-    @Test
-    void deposit_negativeAmount_throwsIllegalArgumentException() {
-        // Arrange
-        double amount = -10.0;
-
-        // Act + Assert
-        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () -> service.deposit(amount));
-        assertEquals("Deposit amount must be positive", ex.getMessage());
+        // Assert
+        assertTrue(exists);
+        verify(userRepository).existsByAccountNumber(accountNumber);
     }
 }
